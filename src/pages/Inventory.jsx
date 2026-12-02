@@ -1,4 +1,4 @@
-import { fetchFlowerImage } from '../perenual';
+import { fetchFlowerImage } from '../flowerApi';
 import { useEffect, useState } from 'react';
 import {
   collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy,
