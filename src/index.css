@@ -1,0 +1,56 @@
+:root {
+  --paper: #f6f0e3;      /* 크림 종이 배경 */
+  --card: #fbf8f1;       /* 카드 배경 */
+  --ink: #3b3430;        /* 본문 글자 */
+  --muted: #8a7f76;      /* 보조 글자 */
+  --wine: #6e1f2e;       /* 레퍼런스 액자 테두리 색 */
+  --rose: #c9405c;       /* 포인트 핑크 */
+  --blush: #f1d3d0;      /* 연한 핑크 */
+  --leaf: #5f7f4f;       /* 잎 초록 */
+  --line: #e2d7c3;       /* 얇은 선 */
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'EB Garamond', serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.5em;
+}
+
+button {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  background: none;
+  color: var(--wine);
+  border: 1px solid var(--wine);
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+button:hover { background: var(--wine); color: var(--paper); }
+
+input, select {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+input:focus, select:focus { outline: 1px solid var(--rose); }
