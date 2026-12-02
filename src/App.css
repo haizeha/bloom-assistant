@@ -262,3 +262,17 @@ input[type='range'] { accent-color: var(--wine); max-width: 360px; padding: 0; }
 
 .heart { font-size: 1.5rem; color: var(--wine); cursor: pointer; line-height: 1; }
 .heart.filled { color: var(--rose); }
+
+/* Restock ideas */
+.restock {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.restock-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.restock-row strong { color: var(--wine); font-weight: 500; }
+.restock-row em { font-family: var(--font-display); font-size: 1.1rem; color: var(--rose); }

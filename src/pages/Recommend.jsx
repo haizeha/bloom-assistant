@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy } from 'firebase/firestore';
 import { db } from '../firebase';
 import { COLORS } from '../utils';
-import { recommend, OCCASIONS } from '../recommend';
+import { recommend, OCCASIONS, restockIdeas } from '../recommend';
 import ArrangementCard from '../components/ArrangementCard';
 
 export default function Recommend({ user }) {
@@ -12,20 +12,21 @@ export default function Recommend({ user }) {
   const [occasion, setOccasion] = useState('birthday');
   const [budget, setBudget] = useState(40);
   const [colors, setColors] = useState(OCCASIONS.birthday);
-  const [results, setResults] = useState(null); // null = 아직 검색 안 함
-  const [savedKeys, setSavedKeys] = useState([]); // 이번 결과 중 저장한 것
+  const [results, setResults] = useState(null); 
+  const [savedKeys, setSavedKeys] = useState([]); 
+  const [restock, setRestock] = useState([]);
 
   const flowersRef = collection(db, 'users', user.uid, 'flowers');
   const savedRef = collection(db, 'users', user.uid, 'arrangements');
 
-  // 재고 불러오기
+  
   useEffect(() => {
     return onSnapshot(flowersRef, (snap) => {
       setFlowers(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
     });
   }, [user.uid]);
 
-  // 저장한 조합 불러오기 (최신순)
+
   useEffect(() => {
     const q = query(savedRef, orderBy('createdAt', 'desc'));
     return onSnapshot(q, (snap) => {
@@ -36,7 +37,7 @@ export default function Recommend({ user }) {
   function handleOccasion(e) {
     const value = e.target.value;
     setOccasion(value);
-    setColors(OCCASIONS[value]); // occasion에 맞는 색 자동 선택
+    setColors(OCCASIONS[value]); 
   }
 
   function toggleColor(c) {
@@ -46,11 +47,12 @@ export default function Recommend({ user }) {
   function handleSubmit(e) {
     e.preventDefault();
     setResults(recommend(flowers, { colors, budget }));
+    setRestock(restockIdeas(flowers, colors));
     setSavedKeys([]);
   }
 
   async function handleSave(arr, index) {
-    if (savedKeys.includes(index)) return; // 중복 저장 방지
+    if (savedKeys.includes(index)) return; 
     await addDoc(savedRef, { ...arr, occasion, budget, createdAt: Date.now() });
     setSavedKeys([...savedKeys, index]);
   }
@@ -120,7 +122,20 @@ export default function Recommend({ user }) {
           )}
         </section>
       )}
-
+      {results && restock.length > 0 && (
+        <section className="restock">
+          <h2>restock ideas</h2>
+          {restock.map((r) => (
+            <p key={r.color} className="restock-row">
+              <span className="color-dot" style={{ background: COLORS[r.color] }} />
+              <span>
+                low on <strong>{r.color}</strong> ({r.stems} stems) — consider ordering{' '}
+                <em>{r.ideas.join(', ')}</em>
+              </span>
+            </p>
+          ))}
+        </section>
+      )}
       <section>
         <h2>saved</h2>
         {saved.length === 0 ? (
@@ -136,3 +151,28 @@ export default function Recommend({ user }) {
     </div>
   );
 }
+
+
+const CATALOG = {
+  red: ['rose', 'ranunculus', 'carnation', 'anemone'],
+  pink: ['peony', 'ranunculus', 'sweet pea', 'carnation'],
+  white: ['hydrangea', 'lily', "baby's breath", 'anemone'],
+  yellow: ['sunflower', 'tulip', 'daffodil', 'solidago'],
+  orange: ['ranunculus', 'marigold', 'gerbera'],
+  purple: ['lisianthus', 'iris', 'lavender'],
+  green: ['eucalyptus', 'hypericum'],
+};
+
+export const LOW_STOCK = 10; 
+
+// recommendation
+export function restockIdeas(flowers, colors) {
+  return colors
+    .map((color) => {
+      const sameColor = flowers.filter((f) => f.color === color);
+      const stems = sameColor.reduce((sum, f) => sum + f.quantity, 0);
+      if (stems >= LOW_STOCK) return null;
+
+      const have = sameColor.map((f) => f.name);
+      const ideas = (CATALOG[color] || []).filter((n) => !have.includes(n)).slice(0, 3);
+      return
