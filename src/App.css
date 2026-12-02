@@ -46,3 +46,59 @@
     .nav { gap: 18px; }
     .logo { font-size: 1.9rem; }
   }
+
+  /* nav의 log out (링크처럼 보이게) */
+.nav-link {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.nav-link:hover { color: var(--rose); }
+
+.loading {
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 40vh;
+}
+
+/* 로그인 카드 */
+.login-card {
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+  margin-top: 16px;
+}
+.login-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--muted);
+}
+.login-form button { align-self: center; margin-top: 8px; }
+
+.error { color: var(--rose); font-size: 0.95rem; margin: 0; }
+
+.switch { margin-top: 20px; color: var(--muted); font-size: 0.95rem; }
+.link {
+  color: var(--wine);
+  font-style: italic;
+  cursor: pointer;
+  border-bottom: 1px solid var(--wine);
+}
