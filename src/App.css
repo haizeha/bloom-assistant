@@ -102,3 +102,94 @@
   cursor: pointer;
   border-bottom: 1px solid var(--wine);
 }
+
+/* Inventory 레이아웃 */
+.inventory { display: flex; flex-direction: column; gap: 40px; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+
+.flower-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.flower-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* 카드 그리드 (반응형) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.flower-card {
+  display: flex;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 14px;
+}
+
+.flower-img {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  background: var(--blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--wine);
+  overflow: hidden;
+}
+.flower-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.flower-info { flex: 1; min-width: 0; }
+.flower-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.flower-title h3 { margin: 0; font-size: 1.3rem; }
+
+.color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+
+.badge {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--paper);
+  background: var(--rose);
+  padding: 1px 8px;
+}
+
+.meta { color: var(--muted); font-size: 0.9rem; margin: 4px 0 8px; }
+
+.qty-row { display: flex; align-items: center; gap: 10px; }
+button.small { padding: 0 10px; font-style: normal; }
+button:disabled { opacity: 0.3; cursor: default; }
+button:disabled:hover { background: none; color: var(--wine); }
+
+.delete {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+  cursor: pointer;
+}
+.delete:hover { color: var(--rose); }
+
+.empty { color: var(--muted); font-style: italic; }
