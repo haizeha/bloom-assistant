@@ -47,7 +47,7 @@
     .logo { font-size: 1.9rem; }
   }
 
-  /* nav의 log out (링크처럼 보이게) */
+
 .nav-link {
   font-family: var(--font-display);
   font-style: italic;
@@ -66,7 +66,7 @@
   margin-top: 40vh;
 }
 
-/* 로그인 카드 */
+
 .login-card {
   max-width: 380px;
   margin: 0 auto;
@@ -103,7 +103,7 @@
   border-bottom: 1px solid var(--wine);
 }
 
-/* Inventory 레이아웃 */
+
 .inventory { display: flex; flex-direction: column; gap: 40px; }
 
 .panel {
@@ -127,7 +127,7 @@
   color: var(--muted);
 }
 
-/* 카드 그리드 (반응형) */
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -193,3 +193,72 @@ button:disabled:hover { background: none; color: var(--wine); }
 .delete:hover { color: var(--rose); }
 
 .empty { color: var(--muted); font-style: italic; }
+
+
+.recommend { display: flex; flex-direction: column; gap: 40px; }
+
+.rec-form { display: flex; flex-direction: column; gap: 20px; }
+.rec-form label,
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--muted);
+}
+.rec-form strong { color: var(--wine); font-style: normal; }
+.rec-form select { max-width: 260px; }
+.rec-form button { align-self: flex-start; }
+
+input[type='range'] { accent-color: var(--wine); max-width: 360px; padding: 0; }
+
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  font-size: 0.95rem;
+  user-select: none;
+}
+.chip.on { border-color: var(--wine); background: var(--blush); }
+
+
+.arr-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+.arr-images { display: flex; height: 140px; }
+.arr-img {
+  flex: 1;
+  background: var(--blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--wine);
+  overflow: hidden;
+}
+.arr-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.arr-body { padding: 14px 16px 18px; }
+.arr-top { display: flex; align-items: center; gap: 8px; }
+.arr-top h3 { margin: 0; font-style: italic; font-size: 1.35rem; flex: 1; }
+
+.arr-list { margin: 6px 0 2px; }
+.arr-total {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--wine);
+  margin: 0 0 6px;
+}
+
+.heart { font-size: 1.5rem; color: var(--wine); cursor: pointer; line-height: 1; }
+.heart.filled { color: var(--rose); }
