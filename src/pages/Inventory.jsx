@@ -1,3 +1,4 @@
+import { fetchFlowerImage } from '../perenual';
 import { useEffect, useState } from 'react';
 import {
   collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy,
@@ -9,10 +10,8 @@ import FlowerCard from '../components/FlowerCard';
 export default function Inventory({ user }) {
   const [flowers, setFlowers] = useState([]);
 
-  // 이 사용자의 꽃 컬렉션 위치
   const flowersRef = collection(db, 'users', user.uid, 'flowers');
 
-  // Firestore 데이터를 실시간으로 불러오기 (오래된 순)
   useEffect(() => {
     const q = query(flowersRef, orderBy('arrivedAt'));
     const unsubscribe = onSnapshot(q, (snapshot) => {
@@ -22,7 +21,10 @@ export default function Inventory({ user }) {
   }, [user.uid]);
 
   async function handleAdd(flower) {
-    await addDoc(flowersRef, flower);
+    const existing = flowers.find((f) => f.name === flower.name && f.imageUrl);
+    const imageUrl = existing ? existing.imageUrl : await fetchFlowerImage(flower.name);
+  
+    await addDoc(flowersRef, { ...flower, imageUrl });
   }
 
   async function handleChangeQty(flower, amount) {
