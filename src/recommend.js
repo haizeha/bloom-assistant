@@ -1,6 +1,5 @@
 import { daysSince, SELL_SOON_DAYS } from './utils';
 
-
 export const OCCASIONS = {
   birthday: ['pink', 'yellow', 'orange'],
   anniversary: ['red', 'pink'],
@@ -8,7 +7,6 @@ export const OCCASIONS = {
   sympathy: ['white', 'purple'],
   'just because': [],
 };
-
 
 const NAMES = {
   red: 'crimson romance',
@@ -20,51 +18,94 @@ const NAMES = {
   green: 'meadow walk',
 };
 
+const MAX_PER_FLOWER = 6;
+
+
+function combinations(arr, k) {
+  if (k === 0) return [[]];
+  if (arr.length < k) return [];
+  const [first, ...rest] = arr;
+  return [
+    ...combinations(rest, k - 1).map((c) => [first, ...c]),
+    ...combinations(rest, k),
+  ];
+}
+
+
+function buildArrangement(group, budget) {
+  const counts = group.map(() => 0);
+  let total = 0;
+  let added = true;
+
+  while (added) {
+    added = false;
+    group.forEach((f, i) => {
+      const limit = Math.min(f.quantity, MAX_PER_FLOWER);
+      if (counts[i] < limit && total + f.pricePerStem <= budget) {
+        counts[i] += 1;
+        total += f.pricePerStem;
+        added = true;
+      }
+    });
+  }
+
+
+  if (counts.some((c) => c === 0)) return null;
+
+  const items = group.map((f, i) => ({
+    id: f.id,
+    name: f.name,
+    color: f.color,
+    imageUrl: f.imageUrl || null,
+    pricePerStem: f.pricePerStem,
+    count: counts[i],
+    sellSoon: daysSince(f.arrivedAt) >= SELL_SOON_DAYS,
+  }));
+
+  
+  const main = items.reduce((a, b) => (b.count > a.count ? b : a));
+
+  return {
+    name: NAMES[main.color] || 'garden mix',
+    items,
+    total: Math.round(total * 100) / 100,
+  };
+}
+
 export function recommend(flowers, { colors, budget }) {
+
   const pool = flowers
     .filter((f) => f.quantity > 0 && (colors.length === 0 || colors.includes(f.color)))
-    .sort((a, b) => a.arrivedAt.localeCompare(b.arrivedAt));
+    .sort((a, b) => a.arrivedAt.localeCompare(b.arrivedAt))
+    .slice(0, 6);
 
-  const results = [];
+  const sizes = pool.length === 1 ? [1] : [3, 2];
+
+  const candidates = sizes
+    .flatMap((k) => combinations(pool, k))
+    .map((group) => buildArrangement(group, budget))
+    .filter(Boolean);
+
+  candidates.sort((a, b) => {
+    const agingA = a.items.filter((i) => i.sellSoon).reduce((s, i) => s + i.count, 0);
+    const agingB = b.items.filter((i) => i.sellSoon).reduce((s, i) => s + i.count, 0);
+    if (agingB !== agingA) return agingB - agingA;
+    return b.total - a.total;
+  });
+
   const seen = new Set();
-
-  for (const start of pool.slice(0, 3)) {
-    const order = [start, ...pool.filter((p) => p.id !== start.id)];
-    const items = [];
-    let total = 0;
-
-    for (const f of order) {
-      if (items.length === 3) break;
-      const affordable = Math.floor((budget - total) / f.pricePerStem);
-      const count = Math.min(f.quantity, affordable, 6);
-      if (count > 0) {
-        items.push({
-          id: f.id,
-          name: f.name,
-          color: f.color,
-          imageUrl: f.imageUrl || null,
-          pricePerStem: f.pricePerStem,
-          count,
-          sellSoon: daysSince(f.arrivedAt) >= SELL_SOON_DAYS,
-        });
-        total += count * f.pricePerStem;
-      }
-    }
-
-    const key = items.map((i) => `${i.id}:${i.count}`).join(',');
-    if (items.length > 0 && !seen.has(key)) {
+  const results = [];
+  for (const arr of candidates) {
+    const key = arr.items.map((i) => `${i.id}:${i.count}`).sort().join(',');
+    if (!seen.has(key)) {
       seen.add(key);
-      results.push({
-        name: NAMES[items[0].color] || 'garden mix',
-        items,
-        total: Math.round(total * 100) / 100,
-      });
+      results.push(arr);
     }
+    if (results.length === 3) break;
   }
 
   return results;
 }
-
 
 const CATALOG = {
   red: ['rose', 'ranunculus', 'carnation', 'anemone'],
