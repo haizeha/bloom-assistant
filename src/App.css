@@ -1,52 +1,51 @@
 .frame {
-    max-width: 1100px;
-    min-height: calc(100vh - 48px);
-    margin: 24px auto;
-    border: 6px solid var(--wine);
-    background: var(--paper);
-    padding: 32px 40px 48px;
-  }
-  
-  .header { text-align: center; margin-bottom: 40px; }
-  
-  .nav {
-    display: flex;
-    justify-content: center;
-    gap: 32px;
-    margin-bottom: 24px;
-  }
-  .nav a {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.05rem;
-    color: var(--muted);
-    text-decoration: none;
-    letter-spacing: 0.08em;
-    padding-bottom: 2px;
-    border-bottom: 1px solid transparent;
-  }
-  .nav a:hover { color: var(--rose); }
-  .nav a.active { color: var(--wine); border-bottom-color: var(--wine); }
-  
-  .logo {
-    font-size: 2.6rem;
-    letter-spacing: 0.15em;
-    margin: 0;
-  }
-  .tagline {
-    font-family: var(--font-display);
-    font-style: italic;
-    color: var(--muted);
-    margin: 4px 0 0;
-  }
-  
-  /* mobile */
-  @media (max-width: 600px) {
-    .frame { margin: 0; border-width: 4px; padding: 20px 16px 32px; min-height: 100vh; }
-    .nav { gap: 18px; }
-    .logo { font-size: 1.9rem; }
-  }
+  max-width: 1100px;
+  min-height: calc(100vh - 48px);
+  margin: 24px auto;
+  border: 6px solid var(--wine);
+  background: var(--paper);
+  padding: 32px 40px 48px;
+}
 
+.header { text-align: center; margin-bottom: 40px; }
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+.nav a {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+.nav a:hover { color: var(--rose); }
+.nav a.active { color: var(--wine); border-bottom-color: var(--wine); }
+
+.logo {
+  font-size: 2.6rem;
+  letter-spacing: 0.15em;
+  margin: 0;
+}
+.tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* mobile */
+@media (max-width: 600px) {
+  .frame { margin: 0; border-width: 4px; padding: 20px 16px 32px; min-height: 100vh; }
+  .nav { gap: 18px; }
+  .logo { font-size: 1.9rem; }
+}
 
 .nav-link {
   font-family: var(--font-display);
@@ -66,7 +65,7 @@
   margin-top: 40vh;
 }
 
-
+/* Login */
 .login-card {
   max-width: 380px;
   margin: 0 auto;
@@ -103,7 +102,7 @@
   border-bottom: 1px solid var(--wine);
 }
 
-
+/* Inventory */
 .inventory { display: flex; flex-direction: column; gap: 40px; }
 
 .panel {
@@ -127,36 +126,44 @@
   color: var(--muted);
 }
 
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 20px;
 }
 
+/* Inventory cards — 사진이 카드 왼쪽을 꽉 채우도록 */
 .flower-card {
   display: flex;
-  gap: 14px;
   background: var(--card);
   border: 1px solid var(--line);
-  padding: 14px;
+  overflow: hidden;
 }
 
 .flower-img {
-  width: 80px;
-  height: 80px;
+  width: 120px;
   flex-shrink: 0;
+  align-self: stretch;
+  min-height: 110px;
   background: var(--blush);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 2rem;
   color: var(--wine);
-  overflow: hidden;
 }
-.flower-img img { width: 100%; height: 100%; object-fit: cover; }
+.flower-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
-.flower-info { flex: 1; min-width: 0; }
+.flower-info {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+}
 .flower-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .flower-title h3 { margin: 0; font-size: 1.3rem; }
 
@@ -194,7 +201,7 @@ button:disabled:hover { background: none; color: var(--wine); }
 
 .empty { color: var(--muted); font-style: italic; }
 
-
+/* Recommend */
 .recommend { display: flex; flex-direction: column; gap: 40px; }
 
 .rec-form { display: flex; flex-direction: column; gap: 20px; }
@@ -213,7 +220,6 @@ button:disabled:hover { background: none; color: var(--wine); }
 
 input[type='range'] { accent-color: var(--wine); max-width: 360px; padding: 0; }
 
-
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .chip {
   display: flex;
@@ -228,7 +234,7 @@ input[type='range'] { accent-color: var(--wine); max-width: 360px; padding: 0; }
 }
 .chip.on { border-color: var(--wine); background: var(--blush); }
 
-
+/* Arrangement cards */
 .arr-card {
   background: var(--card);
   border: 1px solid var(--line);
