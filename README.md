@@ -76,7 +76,7 @@ Security rules allow each user to read and write only their own `users/{uid}` da
 ## Run locally
 
 ```bash
-git clone https://github.com/your-username/bloom-assistant.git
+git clone https://github.com/haizeha/bloom-assistant.git
 cd bloom-assistant
 npm install
 npm run dev
