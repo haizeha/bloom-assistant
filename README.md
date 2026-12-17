@@ -42,36 +42,6 @@ Owners and staff of small flower shops without large inventory systems. Staff ca
 | [Wikipedia REST API](https://en.wikipedia.org/api/rest_v1/) | Flower photos (no API key needed) |
 | [Vercel](https://vercel.com) | Deployment |
 
-## Project structure
-
-```
-src/
-  pages/
-    Login.jsx            # Log in / sign up form
-    Inventory.jsx        # Inventory list + Firestore add/update/delete
-    Recommend.jsx        # Recommendation form, results, restock ideas, saved list
-  components/
-    FlowerForm.jsx       # Form for adding a new flower
-    FlowerCard.jsx       # One flower with photo, price, age, and quantity controls
-    ArrangementCard.jsx  # One suggested or saved arrangement
-  App.jsx                # Auth state, navigation, and routes
-  firebase.js            # Firebase setup
-  recommend.js           # Recommendation and restock logic
-  perenual.js            # Fetches flower photos (now uses the Wikipedia API)
-  utils.js               # Date helpers and color list
-```
-
-## Data model (Firestore)
-
-```
-users/{uid}/flowers/{id}
-  name, color, quantity, pricePerStem, arrivedAt, imageUrl
-
-users/{uid}/arrangements/{id}
-  name, items, total, occasion, budget, createdAt
-```
-
-Security rules allow each user to read and write only their own `users/{uid}` data.
 
 ## Run locally
 
